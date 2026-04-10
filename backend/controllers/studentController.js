@@ -57,10 +57,16 @@ const updateStudent = async (req, res) => {
   try {
     const { id } = req.params;
     const { name, class: cls, section, rollNumber, email } = req.body;
+    const updates = {};
+    if (name) updates.name = name;
+    if (cls) updates.class = cls;
+    if (section) updates.section = section;
+    if (rollNumber) updates.rollNumber = rollNumber;
+    if (email !== undefined) updates.email = email;
 
     const student = await Student.findByIdAndUpdate(
       id,
-      { name, class: cls, section, rollNumber, email },
+      updates,
       { new: true, runValidators: true }
     );
 

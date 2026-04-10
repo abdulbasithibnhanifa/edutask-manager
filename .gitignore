@@ -1,20 +1,20 @@
-# Backend
+# Global Ignores
 node_modules/
-.env
-*.log
 dist/
+*.log
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
+# Environment Variables
+.env
+.env.local
+.env.*.local
 frontend/.env
-frontend/.env.local
+backend/.env
 
 # OS
 .DS_Store
 Thumbs.db
 
 # IDE
-.vscode/settings.json
+.vscode/
 .idea/
 *.swp

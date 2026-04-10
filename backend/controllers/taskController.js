@@ -1,4 +1,5 @@
 const Task = require('../models/Task');
+const Student = require('../models/Student');
 
 // @desc    Get all tasks (with optional filters)
 // @route   GET /api/tasks?studentId=...&status=pending|completed
@@ -39,6 +40,12 @@ const createTask = async (req, res) => {
       return res.status(400).json({ message: 'Title, student, and due date are required' });
     }
 
+    // Validate student existence
+    const student = await Student.findById(studentId);
+    if (!student) {
+      return res.status(404).json({ message: 'Referenced student not found' });
+    }
+
     const task = await Task.create({ title, description, studentId, dueDate, status });
     const populated = await task.populate('studentId', 'name class section rollNumber');
 
@@ -57,9 +64,24 @@ const updateTask = async (req, res) => {
     const { id } = req.params;
     const { title, description, studentId, dueDate, status } = req.body;
 
+    const updates = {};
+    if (title) updates.title = title;
+    if (description !== undefined) updates.description = description;
+    if (dueDate) updates.dueDate = dueDate;
+    if (status) updates.status = status;
+
+    if (studentId) {
+      // Validate student existence if updating studentId
+      const student = await Student.findById(studentId);
+      if (!student) {
+        return res.status(404).json({ message: 'Referenced student not found' });
+      }
+      updates.studentId = studentId;
+    }
+
     const task = await Task.findByIdAndUpdate(
       id,
-      { title, description, studentId, dueDate, status },
+      updates,
       { new: true, runValidators: true }
     ).populate('studentId', 'name class section rollNumber');
 

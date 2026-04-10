@@ -93,6 +93,6 @@ async function seedAdmin() {
       password: hashedPassword,
       role: 'admin',
     });
-    console.log(`👤 Admin seeded: ${process.env.ADMIN_EMAIL} / ${process.env.ADMIN_PASSWORD}`);
+    console.log(`👤 Admin user check/seed completed for: ${process.env.ADMIN_EMAIL}`);
   }
 }

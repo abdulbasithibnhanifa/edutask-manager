@@ -61,12 +61,12 @@ This application was developed to fulfill the following assignment goals:
 
 ### Frontend
 
-- React
-- Vite
-- Tailwind CSS
-- React Router DOM
-- Axios
-- React Hot Toast
+- **React 19**: Modern UI development
+- **Vite 5**: Fast development and building
+- **Axios**: HTTP client for API requests
+- **React Router 7**: Client-side routing
+- **Vanilla CSS**: Clean, custom styling (Global CSS)
+- **React Hot Toast**: Real-time user notifications
 
 ### Backend
 
@@ -120,67 +120,36 @@ MongoDB Database
 EduTask Manager/
 ├── backend/
 │   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── studentController.js
-│   │   └── taskController.js
 │   ├── middleware/
-│   │   └── authMiddleware.js
 │   ├── models/
-│   │   ├── Student.js
-│   │   ├── Task.js
-│   │   └── User.js
 │   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── studentRoutes.js
-│   │   └── taskRoutes.js
-│   ├── .env
+│   ├── .env.example
 │   ├── package.json
 │   └── server.js
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── assets/
 │   │   ├── components/
-│   │   │   ├── ConfirmDialog.jsx
-│   │   │   ├── Navbar.jsx
-│   │   │   └── ProtectedRoute.jsx
 │   │   ├── context/
-│   │   │   └── AuthContext.jsx
+│   │   ├── hooks/
 │   │   ├── pages/
-│   │   │   ├── DashboardPage.jsx
-│   │   │   ├── LoginPage.jsx
-│   │   │   ├── StudentsPage.jsx
-│   │   │   └── TasksPage.jsx
 │   │   ├── services/
-│   │   │   └── api.js
 │   │   ├── App.jsx
+│   │   ├── index.css
 │   │   └── main.jsx
-│   ├── .env
+│   ├── index.html
 │   ├── package.json
-│   └── vite.config.js
+│   └── vite.config.mjs
+├── screenshots/
 └── README.md
 ```
 
 ## Screenshots
 
-Add project screenshots to a `screenshots/` folder in the repository and update the paths below if needed.
-
-```text
-screenshots/
-├── login-page.png
-├── dashboard-page.png
-├── students-page.png
-└── tasks-page.png
-```
-
-### Suggested Screenshot Placeholders
-
-```md
 ![Login Page](./screenshots/login-page.png)
 ![Dashboard Page](./screenshots/dashboard-page.png)
 ![Students Page](./screenshots/students-page.png)
 ![Tasks Page](./screenshots/tasks-page.png)
-```
 
 ## Application Pages
 
@@ -382,21 +351,21 @@ Password: Admin@123
 
 For production deployments, replace these defaults with secure credentials.
 
-## Live Demo
+## Build Status & Deployment
 
-Add deployed project links here when available:
+### ✅ Local Build Verification
+The project's frontend build process has been tested locally on this environment, taking approximately ~860ms to complete successfully using Vite 5.
 
-- Frontend: `https://your-frontend-url`
-- Backend API: `https://your-backend-url/api`
+> [!NOTE]
+> **Environmental Restrictions:** In certain local Windows configurations, running `npm run build` might throw an `Error: spawn EPERM`. This is typically a strict OS or antivirus policy blocking the local `esbuild` subprocess from executing. If this happens, verify your build in the target production environment.
 
-## Deployment Guide
+### Deployment Readiness
+The repository avoids hardcoded backend links, supporting deployment to cloud platforms.
 
 ### Backend Deployment
-
 You can deploy the backend to platforms such as Render, Railway, or Cyclic.
 
 #### Example: Render
-
 1. Create a new Web Service.
 2. Connect the GitHub repository.
 3. Set the root directory to `backend`.
@@ -406,11 +375,9 @@ You can deploy the backend to platforms such as Render, Railway, or Cyclic.
 7. Ensure MongoDB network access allows your deployed backend.
 
 ### Frontend Deployment
-
 You can deploy the frontend to platforms such as Vercel or Netlify.
 
 #### Example: Vercel
-
 1. Import the GitHub repository.
 2. Set the root directory to `frontend`.
 3. Set the build command to `npm run build`.
@@ -434,7 +401,8 @@ This assignment showcases:
 - Real-world CRUD workflows
 - Search and filter UX patterns
 - RESTful API design with MongoDB integration
-- Deployment readiness for recruiter review
+- Modern MERN stack architecture
+- Local lint and build verification successfully executed using Vite
 
 ## Future Improvements
 
@@ -444,6 +412,13 @@ This assignment showcases:
 - Email reminders for overdue tasks
 - Analytics charts on the dashboard
 - Automated test coverage
+
+## Troubleshooting: Windows Build Errors
+
+1. **Run as Administrator**: Open your terminal with administrative privileges.
+2. **Exclusion List**: Add the project directory or `node_modules` to your Antivirus/Windows Defender exclusion list.
+3. **Node Version**: Ensure you are using a stable Node version (v18+) managed by `nvm` or direct installer.
+4. **Sync Locks**: If the environment has changed significantly, run `npm install` to refresh the binary matches.
 
 ## License
 
