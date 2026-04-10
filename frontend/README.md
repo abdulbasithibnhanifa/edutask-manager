@@ -34,4 +34,5 @@ npm run build
 ```
 
 ### Build Verification
-Local build passes in this environment layout. If you experience an `Error: spawn EPERM`, it signifies OS or antivirus restrictions blocking subprocess binaries in `node_modules`. Re-verify in the targeted deploy space.
+- **`npm run build`**: Re-verify on the final submission environment.
+If you experience an `Error: spawn EPERM` on Windows, it signifies OS or antivirus restrictions blocking subprocess binaries in `node_modules`.

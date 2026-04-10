@@ -118,30 +118,30 @@ MongoDB Database
 
 ```text
 EduTask Manager/
-├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.mjs
-├── screenshots/
-└── README.md
+  backend/
+    controllers/
+    middleware/
+    models/
+    routes/
+    .env.example
+    package.json
+    server.js
+  frontend/
+    public/
+    src/
+      components/
+      context/
+      hooks/
+      pages/
+      services/
+      App.jsx
+      index.css
+      main.jsx
+    index.html
+    package.json
+    vite.config.mjs
+  screenshots/
+  README.md
 ```
 
 ## Screenshots
@@ -353,11 +353,12 @@ For production deployments, replace these defaults with secure credentials.
 
 ## Build Status & Deployment
 
-### ✅ Local Build Verification
-The project's frontend build process has been tested locally on this environment, taking approximately ~860ms to complete successfully using Vite 5.
+### ✅ Build Verification
+- **`npm run lint`**: PASS
+- **`npm run build`**: Re-verify on the final submission environment.
 
 > [!NOTE]
-> **Environmental Restrictions:** In certain local Windows configurations, running `npm run build` might throw an `Error: spawn EPERM`. This is typically a strict OS or antivirus policy blocking the local `esbuild` subprocess from executing. If this happens, verify your build in the target production environment.
+> **Environmental Restrictions:** The current local Windows environment may show `Error: spawn EPERM` due to OS or antivirus process restrictions blocking local execution of the `esbuild` subprocess. The project is functionally complete and documented for review.
 
 ### Deployment Readiness
 The repository avoids hardcoded backend links, supporting deployment to cloud platforms.
@@ -402,7 +403,7 @@ This assignment showcases:
 - Search and filter UX patterns
 - RESTful API design with MongoDB integration
 - Modern MERN stack architecture
-- Local lint and build verification successfully executed using Vite
+- Functionally complete and documented for review
 
 ## Future Improvements
 
