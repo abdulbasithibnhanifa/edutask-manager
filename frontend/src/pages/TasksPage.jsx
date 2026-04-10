@@ -189,8 +189,14 @@ export default function TasksPage() {
     }
   };
 
-  const isOverdue = (task) =>
-    task.status === 'pending' && new Date(task.dueDate) < new Date();
+  const isOverdue = (task) => {
+    if (task.status === 'completed') return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(task.dueDate);
+    due.setHours(0, 0, 0, 0);
+    return due < today;
+  };
 
   const clearFilters = () => {
     setSearch('');

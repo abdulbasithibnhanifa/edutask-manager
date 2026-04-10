@@ -5,6 +5,14 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
+// Env Validation
+const requiredEnv = ['MONGO_URI', 'JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD', 'CLIENT_URL'];
+const missingEnv = requiredEnv.filter(key => !process.env[key]);
+if (missingEnv.length > 0) {
+  console.error(`❌ Missing required environment variables: ${missingEnv.join(', ')}`);
+  process.exit(1);
+}
+
 const authRoutes = require('./routes/authRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const taskRoutes = require('./routes/taskRoutes');
@@ -13,8 +21,9 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: process.env.CLIENT_URL || '*',
-  credentials: true,
+  origin: process.env.CLIENT_URL,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 app.use(express.json());
 
@@ -50,7 +59,20 @@ mongoose
   .then(async () => {
     console.log('✅ MongoDB connected');
     await seedAdmin();
-    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+    
+    const server = app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`👉 Allowed CORS Origin: ${process.env.CLIENT_URL}`);
+    });
+
+    server.on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`❌ Port ${PORT} is already in use. Please choose another port or kill the process.`);
+        process.exit(1);
+      } else {
+        console.error('❌ Server error:', err.message);
+      }
+    });
   })
   .catch((err) => {
     console.error('❌ MongoDB connection failed:', err.message);

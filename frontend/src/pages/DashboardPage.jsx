@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { studentAPI, taskAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 const StatCard = ({ icon, label, value, color, bg }) => (
   <div className="stat-card">
@@ -48,7 +48,13 @@ export default function DashboardPage() {
   const recentStudents = [...students].slice(0, 5);
   const recentTasks = [...tasks].slice(0, 5);
 
-  const isOverdue = (dueDate) => new Date(dueDate) < new Date();
+  const isOverdue = (dueDate) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(dueDate);
+    due.setHours(0, 0, 0, 0);
+    return due < today;
+  };
 
   return (
     <div className="animate-fade-in">
