@@ -95,7 +95,7 @@ function TaskModal({ isOpen, onClose, onSave, editData, students }) {
           </div>
           <div className="modal-footer">
             <button type="button" className="btn btn-ghost" onClick={onClose} disabled={loading}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={loading}>
+            <button type="submit" className="btn btn-primary" disabled={loading || !form.title || !form.studentId || !form.dueDate}>
               {loading ? 'Saving...' : editData ? '💾 Update Task' : '📋 Assign Task'}
             </button>
           </div>
@@ -297,14 +297,15 @@ export default function TasksPage() {
               <tbody>
                 {tasks.map((t, i) => {
                   const overdue = isOverdue(t);
+                  const isCompleted = t.status === 'completed';
                   return (
-                    <tr key={t._id}>
+                    <tr key={t._id} style={{ opacity: isCompleted ? 0.6 : 1 }}>
                       <td style={{ color: 'var(--color-text-muted)', fontWeight: 600 }}>{i + 1}</td>
                       <td>
                         <div>
-                          <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{t.title}</div>
+                          <div style={{ fontWeight: 600, fontSize: '0.9rem', textDecoration: isCompleted ? 'line-through' : 'none' }}>{t.title}</div>
                           {t.description && (
-                            <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginTop: '0.15rem', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginTop: '0.15rem', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textDecoration: isCompleted ? 'line-through' : 'none' }}>
                               {t.description}
                             </div>
                           )}

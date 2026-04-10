@@ -87,7 +87,7 @@ function StudentModal({ isOpen, onClose, onSave, editData }) {
           </div>
           <div className="modal-footer">
             <button type="button" className="btn btn-ghost" onClick={onClose} disabled={loading}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={loading}>
+            <button type="submit" className="btn btn-primary" disabled={loading || !form.name || !form.class || !form.section || !form.rollNumber}>
               {loading ? 'Saving...' : editData ? '💾 Update' : '➕ Add Student'}
             </button>
           </div>
