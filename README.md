@@ -4,6 +4,13 @@ EduTask Manager is a full stack MERN application built as a technical assignment
 
 The project demonstrates practical full stack development skills across authentication, REST API design, protected routes, MongoDB data modeling, and a responsive React frontend.
 
+## 🚀 Live Demo
+
+- **Frontend App**: [https://edutask-manager.vercel.app/](https://edutask-manager.vercel.app/)
+- **Backend API**: [https://edutask-manager.onrender.com/](https://edutask-manager.onrender.com/)
+
+---
+
 ## Assignment Overview
 
 This application was developed to fulfill the following assignment goals:
@@ -340,16 +347,11 @@ The frontend runs on:
 http://localhost:5173
 ```
 
-## Default Admin Credentials
+For security, the live demo uses these seed credentials:
+- **Email**: `admin@edutask.com`
+- **Password**: `Admin@123`
 
-The backend seeds a default admin account on first run if it does not already exist.
-
-```text
-Email: admin@edutask.com
-Password: Admin@123
-```
-
-For production deployments, replace these defaults with secure credentials.
+*Note: The backend seeds this account automatically on the first run if it does not exist.*
 
 ## Build Status & Deployment
 
