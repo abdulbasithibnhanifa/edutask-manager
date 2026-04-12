@@ -20,8 +20,10 @@ const taskRoutes = require('./routes/taskRoutes');
 const app = express();
 
 // Middleware
+const clientOrigin = process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/$/, '') : 'http://localhost:5173';
+
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: [clientOrigin, 'http://localhost:5173', 'http://localhost:3000'],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
@@ -67,7 +69,7 @@ mongoose
     
     const server = app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
-      console.log(`👉 Allowed CORS Origin: ${process.env.CLIENT_URL}`);
+      console.log(`👉 Allowed CORS Origins: ${clientOrigin}, http://localhost:5173`);
     });
 
     server.on('error', (err) => {
