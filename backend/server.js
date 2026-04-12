@@ -27,6 +27,11 @@ app.use(cors({
 }));
 app.use(express.json());
 
+// Root welcome route
+app.get('/', (req, res) => {
+  res.send('🚀 EduTask Manager Backend API is up and running!');
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
